@@ -1,0 +1,141 @@
+{
+  "LANG": {
+    "ARABIC": "العربية",
+    "ENGLISH": "English"
+  },
+  "NAV": {
+    "HOME_APP_NAME": "Ayaat",
+    "TELAWAT_SINGLE": "Recitation",
+    "ROQIA_SINGLE": "Ruqyah",
+    "ARIA_LABEL": "Main Navigation",
+    "HOME": "Home",
+    "TELAWAT": "Recitations",
+    "ROQIA": "Ruqyah",
+    "FAVORITES": "Favorites",
+    "INFO": "About",
+    "SETTINGS": "Settings",
+    "CONTACT": "Contact Us"
+  },
+  "PLAYER": {
+    "NOW_PLAYING": "Now playing",
+    "SEEK_LABEL": "Playback progress bar",
+    "NEXT": "Next recitation",
+    "PREV": "Previous recitation",
+    "PLAY": "Play",
+    "PAUSE": "Pause"
+  },
+  "HOME_PAGE": {
+    "TELAWAT_TITLE": "Recitations",
+    "TELAWAT_SUBTITLE": "Browse and listen to beautiful Quranic verses and Surahs",
+    "ROQIA_TITLE": "Ruqyah",
+    "ROQIA_SUBTITLE": "Ruqyah verses for protection and healing",
+    "FAVORITES_TITLE": "Favorites",
+    "FAVORITES_SUBTITLE": "Quick access to your saved items",
+    "CONTACT_TITLE": "Contact Us",
+    "CONTACT_SUBTITLE": "Share your thoughts and suggestions to help us improve",
+    "SITTINGS_TITLE": "Settings",
+    "SITTINGS_SUBTITLE": "App Management"
+  },
+  "SEARCH": {
+    "ROQIA_PLACEHOLDER": "Search for Ruqyah verses...",
+    "ROQIA_ARIA": "Search in Ruqyah list",
+    "TELAWAT_PLACEHOLDER": "Search for Surah or verse...",
+    "TELAWAT_ARIA": "Search in recitations list",
+    "NO_RESULTS": "No search results found."
+  },
+  "PLAYLIST": {
+    "LOADING_ROQIA": "Loading Ruqyah...",
+    "ERROR_ROQIA": "Failed to load Ruqyah, try refreshing the page.",
+    "LOADING_TELAWAT": "Loading recitations...",
+    "ERROR_TELAWAT": "Failed to load recitations, try refreshing the page.",
+    "ROQIA_TAG": "(Ruqyah)",
+    "TELAWAT_TAG": "(Recitations)"
+  },
+  "DETAILS": {
+    "TRACK_NUMBER": "Recitation No.",
+    "PLAY_ROQIA": "Play Ruqyah",
+    "PLAY_TELAWAT": "Play Recitation",
+    "PAUSE": "Pause",
+    "IN_FAVORITES": "In Favorites",
+    "ADD_TO_FAVORITES": "Add to Favorites",
+    "REMOVE_FROM_FAVORITES": "Remove from Favorites",
+    "DOWNLOAD_ITEM": "Download Item",
+    "DOWNLOAD_TELAWAT": "Download Recitation",
+    "NOT_FOUND": "The requested recitation was not found.",
+    "BACK_TO_LIST": "Back to List",
+    "VIEW_TELAWAT_DETAILS": "View Recitation Details",
+    "VIEW_ROQIA_DETAILS": "View Ruqyah Details",
+    "DOWNLOADED":"Done Download !",
+    "DOWNLOAD_FALLBACK_NOTE": "Failed to save to Downloads, saved within the app"
+
+  },
+  "FAVORITES_PAGE": {
+    "TITLE": "Favorites",
+    "EMPTY": "No recitations in favorites yet."
+  },
+    "INFO_PAGE": {
+    "TITLE": "About the App",
+    "DESCRIPTION": "Welcome to Ayaat, your peaceful sanctuary to listen to humble Quranic recitations and Ruqyah verses. Designed to be your daily companion for pondering the Holy Quran, protecting yourself, and seeking tranquility.",
+    "FEATURE_1_TITLE": "Humble Recitations",
+    "FEATURE_1_DESC": "An ever-renewed library of moving recitations by distinguished reciters from across the Islamic world.",
+    "FEATURE_2_TITLE": "Sharia Ruqyah",
+    "FEATURE_2_DESC": "Comprehensive and organized Ruqyah for easy listening and daily spiritual protection.",
+    "FEATURE_3_TITLE": "Favorites List",
+    "FEATURE_3_DESC": "Add your favorite recitations and Surahs to a dedicated list for quick access anytime.",
+    "FEATURE_4_TITLE": "Multiple Sources",
+    "FEATURE_4_DESC": "Powered by reliable cloud platforms to ensure high audio quality and smooth streaming.",
+    "FOOTER_NOTE": "This application is 100% free with no annoying ads. We kindly ask for your prayers."
+  },
+  "CONTACT_PAGE": {
+    "donate":"Support the App",
+    "TITLE": "Contact Us",
+    "INTRO": "We are always happy to hear from you! Whether you have an inquiry, a feature suggestion, or want to report an issue, feel free to reach out via the channels below.",
+    "EMAIL": "Email",
+    "EMAIL_ACTION": "Click to email us instantly",
+    "PHONE": "Phone Number",
+    "PALESTINE": "Palestine",
+    "DEVELOPER": "Developer",
+    "DEVELOPER_NAME": "Ibrahim Qadeeh"
+  },
+"SETTINGS_PAGE": {
+  "TITLE": "Settings",
+  "UNDER_DEVELOPMENT": "This section is under development.",
+  "THEME": {
+    "TITLE": "Theme",
+    "SUBTITLE": "Choose the app appearance that suits you",
+    "LIGHT": "Light",
+    "DARK": "Dark"
+  },
+  "PLAYER": {
+    "REPEAT": "Repeat",
+    "SPEED": "Playback speed"
+  },
+  "PLAYBACK": {
+    "TITLE": "Playback Settings",
+    "SUBTITLE": "Control how clips are played",
+    "REPEAT_LABEL": "Repeat mode",
+    "REPEAT_ALL": "Repeat all",
+    "REPEAT_ONE": "Repeat one",
+    "REPEAT_OFF": "No repeat",
+    "SPEED_LABEL": "Playback speed"
+  }
+,  "REMINDER": {
+    "TITLE": "Listening Reminder",
+    "SUBTITLE": "Choose when you want the app to remind you",
+    "FREQUENCY_LABEL": "Frequency",
+    "OFF": "Off",
+    "DAILY": "Daily",
+    "EVERY_2_DAYS": "Every 2 days",
+    "EVERY_3_DAYS": "Every 3 days",
+    "WEEKLY": "Weekly",
+    "TIME_LABEL": "Time"
+  }
+},
+
+"NOTIFICATIONS": {
+  "REMINDER_TITLE": "Ayat - Holy Quran",
+  "REMINDER_BODY": "It's time to listen to the  Quran "
+}
+
+
+}

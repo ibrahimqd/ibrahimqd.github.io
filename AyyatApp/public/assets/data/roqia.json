@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title_ar": "ياسر الدوسري - الرقية الشرعية",
+    "title_en": "Yasser Al-Dosari - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r01.mp3"
+  },
+  {
+    "id": 2,
+    "title_ar": "ناصر القطامي - الرقية الشرعية المطولة",
+    "title_en": "Nasser Al-Qatami - Extended Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r10.mp3"
+  },
+  {
+    "id": 3,
+    "title_ar": "محمد الجوراني أبو العالية - الرقية الشرعية 1",
+    "title_en": "Muhammad Al-Jurani Abu Al-Alia - Al-Roqiah 1",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r09.mp3"
+  },
+  {
+    "id": 4,
+    "title_ar": "نبيل العوضي - الرقية الشرعية",
+    "title_en": "Nabil Al-Awadi - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r04.mp3"
+  },
+  {
+    "id": 5,
+    "title_ar": "إدريس أبكر - الرقية بسورة الفاتحة",
+    "title_en": "Idrees Abkar - Al-Roqiah with Al-Fatiha",
+    "audio_url": "https://download.tvquran.com/download/selections/9/590e5f2562a11.mp3"
+  },
+  {
+    "id": 6,
+    "title_ar": "إدريس أبكر - الرقية الشرعية (المطولة)",
+    "title_en": "Idrees Abkar - Extended Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/9/590e6069d646b.mp3"
+  },
+  {
+    "id": 7,
+    "title_ar": "مشاري العفاسي - الرقية الشرعية",
+    "title_en": "Mishary Al-Afasy - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r07.mp3"
+  },
+  {
+    "id": 8,
+    "title_ar": "أحمد البليهد - الرقية الشرعية",
+    "title_en": "Ahmed Al-Blihed - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r02.mp3"
+  },
+  {
+    "id": 9,
+    "title_ar": "سعد الغامدي - الرقية الشرعية",
+    "title_en": "Saad Al-Ghamdi - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r06.mp3"
+  },
+  {
+    "id": 10,
+    "title_ar": "ماهر المعيقلي - الرقية الشرعية (المطولة)",
+    "title_en": "Maher Al-Muaiqly - Extended Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/68/590e615aa1d3f.mp3"
+  },
+  {
+    "id": 11,
+    "title_ar": "وحيد عبد السلام بالي - الرقية الشرعية",
+    "title_en": "Waheed Abdussalam Bali - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/selections/180/5e896b2bdeaab.mp3"
+  },
+  {
+    "id": 12,
+    "title_ar": "ياسر الدوسري - الرقية الشرعية (المختصرة)",
+    "title_en": "Yasser Al-Dosari - Short Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/94/590e5924c72e9.mp3"
+  },
+  {
+    "id": 13,
+    "title_ar": "سعود الفايز - الرقية الشرعية",
+    "title_en": "Saud Al-Fayez - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/selections/121/590dc67a93663.mp3"
+  },
+  {
+    "id": 14,
+    "title_ar": "خالد القحطاني - الرقية الشرعية",
+    "title_en": "Khaled Al-Qahtani - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/TvQuran.com__Rouqia/TvQuran.com__r03.mp3"
+  },
+  {
+    "id": 15,
+    "title_ar": "ناصر القطامي - الرقية الشرعية المختصرة",
+    "title_en": "Nasser Al-Qatami - Short Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/90/590e55428f3e2.mp3"
+  },
+  {
+    "id": 16,
+    "title_ar": "عصام عبد العزيز العويد - الرقية الشرعية",
+    "title_en": "Essam Abdulaziz Al-Owaid - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/selections/212/590e6f2fb3102.mp3"
+  },
+  {
+    "id": 17,
+    "title_ar": "ماجد الزامل - الرقية الشرعية المختصرة",
+    "title_en": "Majed Al-Zamil - Short Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/67/590e5797ec3b9.mp3"
+  },
+  {
+    "id": 18,
+    "title_ar": "مشاري العفاسي - الرقية الشرعية المختصرة",
+    "title_en": "Mishary Al-Afasy - Short Al-Roqiah",
+    "audio_url": "https://download.tvquran.com/download/selections/85/590e57198cdf2.mp3"
+  },
+  {
+    "id": 19,
+    "title_ar": "ناصر العبيد - الرقية الشرعية",
+    "title_en": "Nasser Al-Obaid - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/selections/211/590e66bfb6240.mp3"
+  },
+  {
+    "id": 20,
+    "title_ar": "عمر العنزي - الرقية الشرعية",
+    "title_en": "Omar Al-Anazi - Al-Roqiah Al-Shariah",
+    "audio_url": "https://download.tvquran.com/download/selections/159/590e5ae07d3e6.mp3"
+  }
+]

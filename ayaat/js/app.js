@@ -1,8 +1,6 @@
 (() => {
   // مسار الموقع الأساسي (مثل /ayaat) يُستنتج تلقائيًا من مكان هذا الملف
   const BASE = new URL(document.currentScript.src).pathname.replace(/\/js\/app\.js$/, '');
-  // استعادة المسار الأصلي بعد التحويل من 404.html
-  ((l) => { if (l.search[1] === '/') { const d = l.search.slice(1).split('&').map(s => s.replace(/~and~/g, '&')).join('?'); history.replaceState(null, '', l.pathname.slice(0, -1) + d + l.hash); } })(location);
 
   const SRC = {
     quran: { name: 'التلاوات', file: 'data/audio.json', icon: '📖', desc: 'استمع لتلاوات القرآن الكريم' },
@@ -31,8 +29,7 @@
     return data[s];
   }
   function route() {
-    let p = location.pathname; if (p.startsWith(BASE)) p = p.slice(BASE.length);
-    const [page = '', id] = p.split('/').filter(Boolean);
+    const [page = '', id] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     return { page, id };
   }
 
@@ -57,7 +54,7 @@
     if (play) audio.play().catch(() => {}); // قد يمنع المتصفح التشغيل التلقائي عند فتح الرابط مباشرة
     setIcon(); markActive();
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: SRC[s].name });
-    if (route().page === s) history.replaceState(null, '', `${BASE}/${s}/${t.id}`);
+    if (route().page === s) history.replaceState(null, '', `#/${s}/${t.id}`);
   }
   function step(d) {
     if (!cur) return;
@@ -82,7 +79,7 @@
   $('#bFwd').onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); };
   $('#bSpeed').onclick = () => { ri = (ri + 1) % rates.length; audio.defaultPlaybackRate = audio.playbackRate = rates[ri]; $('#bSpeed').textContent = rates[ri] + '×'; };
   $('#pShare').onclick = async () => {
-    const u = `${location.origin}${BASE}/${cur.s}/${cur.id}`;
+    const u = `${location.origin}${location.pathname}#/${cur.s}/${cur.id}`;
     try { await navigator.clipboard.writeText(u); toast('تم نسخ الرابط'); } catch { prompt('انسخ الرابط', u); }
   };
   if ('mediaSession' in navigator) {
@@ -100,7 +97,7 @@
   }
   function home() {
     $('#view').innerHTML = '<div class="cards">' + Object.entries(SRC).map(([k, o]) =>
-      `<a class="card" data-link href="${BASE}/${k}"><span>${o.icon}</span><b>${o.name}</b><small>${o.desc}</small></a>`).join('') + '</div>';
+      `<a class="card" data-link href="#/${k}"><span>${o.icon}</span><b>${o.name}</b><small>${o.desc}</small></a>`).join('') + '</div>';
   }
   async function listPage(s, id) {
     $('#view').innerHTML = `<h2>${SRC[s].icon} ${SRC[s].name}</h2><input class="search" id="q" placeholder="🔍 ابحث..." aria-label="بحث"><div id="list" class="list"><p class="msg">⏳ جاري التحميل...</p></div>`;
@@ -128,12 +125,9 @@
     else home();
     if (!id) scrollTo(0, 0);
   }
-  const go = href => { history.pushState(null, '', href); render(); };
 
   /* ---------- الأحداث العامة ---------- */
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-link]');
-    if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go(a.getAttribute('href')); return; }
     const it = e.target.closest('.item'); if (!it) return;
     const { s, id } = it.dataset;
     if (e.target.closest('[data-fav]')) {
@@ -146,10 +140,10 @@
     else select(s, id);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('item')) e.target.click(); });
-  addEventListener('popstate', render);
+  addEventListener('hashchange', render);
 
-  $('#brand').href = BASE + '/';
+  $('#brand').href = '#/';
   $('#nav').innerHTML = [['', '🏠', 'الرئيسية'], ['quran', '📖', 'التلاوات'], ['roqia', '🌿', 'الرقية'], ['favorites', '⭐', 'المفضلة']]
-    .map(([p, i, n]) => `<a data-link data-page="${p}" href="${BASE}/${p}"><span>${i}</span>${n}</a>`).join('');
+    .map(([p, i, n]) => `<a data-link data-page="${p}" href="#/${p}"><span>${i}</span>${n}</a>`).join('');
   render();
 })();

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#059669">
+<title>المكتبة الصوتية للقرآن الكريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="appbar"><a id="brand" data-link>🎵 المكتبة الصوتية للقرآن الكريم</a></header>
+<main id="view"></main>
+<footer id="player" class="player" hidden>
+  <div class="p-top">
+    <div class="p-info"><div id="pTitle" class="p-title"></div><div id="pSub" class="p-sub"></div></div>
+    <button id="pShare" class="ghost" aria-label="نسخ الرابط">🔗</button>
+  </div>
+  <div class="seek" dir="ltr"><span id="tCur">00:00</span><input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="شريط التقدم"><span id="tDur">00:00</span></div>
+  <div class="controls" dir="ltr">
+    <button id="bSpeed" class="ghost" aria-label="السرعة">1×</button>
+    <button id="bBack" class="ghost" aria-label="رجوع 10 ثوان">−10</button>
+    <button id="bPrev" aria-label="السابق"></button>
+    <button id="bPlay" class="play" aria-label="تشغيل"></button>
+    <button id="bNext" aria-label="التالي"></button>
+    <button id="bFwd" class="ghost" aria-label="تقديم 10 ثوان">+10</button>
+  </div>
+</footer>
+<nav id="nav" class="bottom-nav"></nav>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

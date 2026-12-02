@@ -24,6 +24,14 @@
   const key = (s, id) => s + ':' + id;
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); };
 
+  const toggleFav = k => { favs.has(k) ? favs.delete(k) : favs.add(k); try { localStorage.setItem('ayaat_favs', JSON.stringify([...favs])); } catch {} };
+  const toggleTrack = (s, id) => (cur && cur.s === s && String(cur.id) === String(id)) ? (audio.paused ? audio.play().catch(() => {}) : audio.pause()) : select(s, id);
+  async function copyLink(s, id) {
+    const u = `${location.origin}${location.pathname}#/${s}/${id}`;
+    try { await navigator.clipboard.writeText(u); toast('تم نسخ الرابط'); } catch { prompt('انسخ الرابط', u); }
+  }
+  let detail = null;
+
   async function load(s) {
     if (!data[s]) { const r = await fetch(`${BASE}/${SRC[s].file}`); if (!r.ok) throw new Error(r.status); data[s] = await r.json(); }
     return data[s];
@@ -42,6 +50,8 @@
       e.classList.toggle('active', !!on);
       e.querySelector('.st').textContent = on && !audio.paused ? '❚❚' : '▶';
     });
+    const d = $('#dPlay');
+    if (d && detail) d.textContent = cur && cur.s === detail.s && String(cur.id) === String(detail.id) && !audio.paused ? '❚❚ إيقاف مؤقت' : '▶ تشغيل';
   }
   async function select(s, id, play = true) {
     const t = (await load(s)).find(x => String(x.id) === String(id));
@@ -54,7 +64,6 @@
     if (play) audio.play().catch(() => {}); // قد يمنع المتصفح التشغيل التلقائي عند فتح الرابط مباشرة
     setIcon(); markActive();
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: SRC[s].name });
-    if (route().page === s) history.replaceState(null, '', `#/${s}/${t.id}`);
   }
   function step(d) {
     if (!cur) return;
@@ -78,10 +87,7 @@
   $('#bBack').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
   $('#bFwd').onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); };
   $('#bSpeed').onclick = () => { ri = (ri + 1) % rates.length; audio.defaultPlaybackRate = audio.playbackRate = rates[ri]; $('#bSpeed').textContent = rates[ri] + '×'; };
-  $('#pShare').onclick = async () => {
-    const u = `${location.origin}${location.pathname}#/${cur.s}/${cur.id}`;
-    try { await navigator.clipboard.writeText(u); toast('تم نسخ الرابط'); } catch { prompt('انسخ الرابط', u); }
-  };
+  $('#pShare').onclick = () => copyLink(cur.s, cur.id);
   if ('mediaSession' in navigator) {
     const m = navigator.mediaSession;
     m.setActionHandler('play', () => audio.play()); m.setActionHandler('pause', () => audio.pause());
@@ -91,7 +97,7 @@
   /* ---------- الصفحات ---------- */
   function drawItems(el, pairs, showSrc) {
     el.innerHTML = pairs.length ? pairs.map(([s, t]) =>
-      `<div class="item" role="button" tabindex="0" data-s="${s}" data-id="${t.id}"><button class="fav" data-fav aria-label="المفضلة">${favs.has(key(s, t.id)) ? '★' : '☆'}</button><span class="num">${t.id}</span><span class="t">${esc(t.title)}${showSrc ? `<em>${SRC[s].name}</em>` : ''}</span><span class="st">▶</span></div>`
+      `<div class="item" role="button" tabindex="0" data-s="${s}" data-id="${t.id}"><button class="fav" data-fav aria-label="المفضلة">${favs.has(key(s, t.id)) ? '★' : '☆'}</button><span class="num">${t.id}</span><span class="t">${esc(t.title)}${showSrc ? `<em>${SRC[s].name}</em>` : ''}</span><span class="st">▶</span><a class="more" href="#/${s}/${t.id}" aria-label="التفاصيل">‹</a></div>`
     ).join('') : '<p class="msg">لا توجد نتائج.</p>';
     markActive();
   }
@@ -99,14 +105,28 @@
     $('#view').innerHTML = '<div class="cards">' + Object.entries(SRC).map(([k, o]) =>
       `<a class="card" data-link href="#/${k}"><span>${o.icon}</span><b>${o.name}</b><small>${o.desc}</small></a>`).join('') + '</div>';
   }
-  async function listPage(s, id) {
+  async function listPage(s) {
     $('#view').innerHTML = `<h2>${SRC[s].icon} ${SRC[s].name}</h2><input class="search" id="q" placeholder="🔍 ابحث..." aria-label="بحث"><div id="list" class="list"><p class="msg">⏳ جاري التحميل...</p></div>`;
     let list;
     try { list = await load(s); } catch { if ($('#list')) $('#list').innerHTML = '<p class="msg err">⚠️ تعذر تحميل القائمة، حاول تحديث الصفحة.</p>'; return; }
     if (route().page !== s || !$('#q')) return;
     const draw = () => { const q = norm($('#q').value); drawItems($('#list'), list.filter(t => norm(t.title).includes(q)).map(t => [s, t])); };
     $('#q').oninput = draw; draw();
-    if (id) { await select(s, id); const a = document.querySelector('.item.active'); if (a) a.scrollIntoView({ block: 'center' }); }
+  }
+  async function detailPage(s, id) {
+    const v = $('#view'); v.innerHTML = '<p class="msg">⏳ جاري التحميل...</p>';
+    let list; try { list = await load(s); } catch { v.innerHTML = '<p class="msg err">⚠️ تعذر تحميل البيانات.</p>'; return; }
+    if (route().page !== s || route().id !== id) return;
+    const i = list.findIndex(x => String(x.id) === id), t = list[i], back = `<a class="back" href="#/${s}">› ${SRC[s].name}</a>`;
+    if (!t) { v.innerHTML = back + '<p class="msg">المادة غير موجودة.</p>'; return; }
+    detail = { s, id: t.id };
+    const nav = (n, l) => n ? `<a href="#/${s}/${n.id}">${l}</a>` : '<span></span>', k = key(s, t.id);
+    v.innerHTML = `${back}<div class="detail"><div class="d-num">${t.id}</div><h2>${esc(t.title)}</h2><p class="d-src">${SRC[s].icon} ${SRC[s].name}</p><button class="big" id="dPlay"></button><div class="d-act"><button id="dFav"></button><button id="dShare">🔗 نسخ الرابط</button><a href="${esc(t.audio_url)}" target="_blank" rel="noopener">⬇ فتح الملف</a></div><div class="d-nav">${nav(list[i - 1], 'السابق')}${nav(list[i + 1], 'التالي')}</div></div>`;
+    const favTxt = () => { $('#dFav').textContent = favs.has(k) ? '★ في المفضلة' : '☆ أضف للمفضلة'; };
+    favTxt(); markActive();
+    $('#dPlay').onclick = () => toggleTrack(s, t.id);
+    $('#dFav').onclick = () => { toggleFav(k); favTxt(); };
+    $('#dShare').onclick = () => copyLink(s, t.id);
   }
   async function favPage() {
     $('#view').innerHTML = '<h2>⭐ المفضلة</h2><div id="list" class="list"></div>';
@@ -120,7 +140,8 @@
   async function render() {
     const { page, id } = route();
     document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
-    if (SRC[page]) await listPage(page, id);
+    if (SRC[page] && id) await detailPage(page, id);
+    else if (SRC[page]) await listPage(page);
     else if (page === 'favorites') await favPage();
     else home();
     if (!id) scrollTo(0, 0);
@@ -128,16 +149,12 @@
 
   /* ---------- الأحداث العامة ---------- */
   document.addEventListener('click', e => {
-    const it = e.target.closest('.item'); if (!it) return;
-    const { s, id } = it.dataset;
-    if (e.target.closest('[data-fav]')) {
-      const k = key(s, id); favs.has(k) ? favs.delete(k) : favs.add(k);
-      try { localStorage.setItem('ayaat_favs', JSON.stringify([...favs])); } catch {}
-      if (route().page === 'favorites') favPage(); else e.target.closest('[data-fav]').textContent = favs.has(k) ? '★' : '☆';
-      return;
-    }
-    if (cur && cur.s === s && String(cur.id) === id) audio.paused ? audio.play().catch(() => {}) : audio.pause();
-    else select(s, id);
+    const it = e.target.closest('.item'); if (!it || e.target.closest('.more')) return;
+    const { s, id } = it.dataset, f = e.target.closest('[data-fav]');
+    if (f) {
+      toggleFav(key(s, id));
+      if (route().page === 'favorites') favPage(); else f.textContent = favs.has(key(s, id)) ? '★' : '☆';
+    } else toggleTrack(s, id);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('item')) e.target.click(); });
   addEventListener('hashchange', render);

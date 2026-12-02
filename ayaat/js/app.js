@@ -32,8 +32,11 @@
   }
   let detail = null;
 
+  // خلط عشوائي (Fisher-Yates) يحدث مرة واحدة عند كل دخول للموقع، فلا يتغير الترتيب أثناء التشغيل
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
   async function load(s) {
-    if (!data[s]) { const r = await fetch(`${BASE}/${SRC[s].file}`); if (!r.ok) throw new Error(r.status); data[s] = await r.json(); }
+    if (!data[s]) { const r = await fetch(`${BASE}/${SRC[s].file}`); if (!r.ok) throw new Error(r.status); data[s] = shuffle(await r.json()); }
     return data[s];
   }
   function route() {

@@ -1,7 +1,5 @@
 google.com, pub-8716682632845177, DIRECT, f08c47fec0942fa0
 
-google.com, pub-8716682632845177, DIRECT, f08c47fec0942fa0
-
 themediagrid.com, B8N9YH, RESELLER, 35d5010d7789b49d
 adwmg.com, 159512, RESELLER, c9688a22012618e7
 rubiconproject.com, 20744, RESELLER, 0bfd66d529a55807
